@@ -71,7 +71,7 @@ export default function AboutComponent({ about, lang }) {
                 active === 'about'
                     ? 'md:top-0 md:h-full'
                     : 'md:top-[calc(-100vh)] md:h-0'
-            } overflow-hidden transition-all duration-500 ease-in-out`} /* ${show ? 'opacity-100' : 'opacity-0'} */
+            } overflow-hidden transition-all duration-500 ease-in-out max-md:duration-900 max-md:ease-[cubic-bezier(0.22,1,0.36,1)]`} /* ${show ? 'opacity-100' : 'opacity-0'} */
             style={
                 isMobile
                     ? { top: active === 'about' ? '0px' : `${actuHeight}px` }

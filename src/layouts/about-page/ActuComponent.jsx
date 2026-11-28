@@ -68,7 +68,7 @@ export default function ActuComponent({ actus, lang }) {
                 active === 'actu'
                     ? 'max-md:overflow-y-auto md:top-[30vh] md:h-full'
                     : 'overflow-hidden md:top-[calc(100vh-70px)] md:h-[70px]'
-            } transition-all duration-500 ease-in-out`} /* ${show ? 'opacity-100' : 'opacity-0'} */
+            } transition-all duration-500 ease-in-out max-md:duration-900 max-md:ease-[cubic-bezier(0.22,1,0.36,1)]`} /* ${show ? 'opacity-100' : 'opacity-0'} */
             style={
                 isMobile
                     ? { top: active === 'actu' ? '0px' : `${aboutHeight}px` }
