@@ -27,7 +27,7 @@ export default function WrapperHeight() {
         @media (max-width: 768px) {
           .wrapper-about-actus {
             height: ${computedHeight}px;
-            transition: all 0.5s ease-in-out;
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
           }
         }
       `}
