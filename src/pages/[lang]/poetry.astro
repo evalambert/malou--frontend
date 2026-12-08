@@ -2,6 +2,7 @@
 //pages/[lang]/poetry.astro
 
 import Layout from '../../layouts/Layout.astro';
+import { getPageSeo } from '../../config/seo.js';
 import AllProjectsLists from '../../layouts/AllProjectsLists.astro';
 import PoetryPreview from '../../components/features/preview-poeme/PoetryPreview.jsx';
 import fetchApi from '../../assets/scripts/lib/strapi';
@@ -9,6 +10,7 @@ export async function getStaticPaths() {
     return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }];
 }
 const { lang } = Astro.params;
+const seo = getPageSeo(lang, 'poetry');
 
 const dataPoetry = await fetchApi({
     endpoint: 'poetries',
@@ -33,7 +35,8 @@ export const prerender = true;
 ---
 
 <Layout
-    title={lang === 'fr' ? 'malou raulin écrit,' : 'malou raulin writes,'}
+    title={seo.title}
+    description={seo.description}
     showReturn
     returnTo='/'
     returnClass='w-fit top-[45vh] right-[-15px] rotate-[-62deg] md:top-[55vh] md:right-[-15px] md:rotate-[-51.35deg]'

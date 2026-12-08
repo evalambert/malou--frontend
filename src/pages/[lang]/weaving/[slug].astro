@@ -4,6 +4,7 @@
 import fetchApi from '../../../assets/scripts/lib/strapi.js';
 
 import Layout from '../../../layouts/Layout.astro';
+import { getItemSeo } from '../../../config/seo.js';
 import AllProjectsLists from '../../../layouts/AllProjectsLists.astro';
 import PreviewImg from '../../../components/features/preview-image/PreviewImg.jsx';
 import AccordionReadProject from '../../../components/features/accordion-project/AccordionReadProject.jsx';
@@ -51,11 +52,14 @@ export async function getStaticPaths() {
 
 const { weaving } = Astro.props; // Destructurer directement weaving
 const { lang } = Astro.params;
+const seo = getItemSeo(lang, 'weaving', weaving);
 export const prerender = true;
 ---
 
 <Layout
-    title={lang === 'fr' ? 'malou raulin tisse,' : 'malou raulin weaves,'}
+    title={seo.title}
+    description={seo.description}
+    ogImage={seo.ogImage}
     showReturn
     returnTo={`/weaving`}
     returnClass='top-[30vh] left-[-15px] rotate-[-62deg] md:top-[55vh] md:left-[-15px] md:rotate-[-51.35deg] '
