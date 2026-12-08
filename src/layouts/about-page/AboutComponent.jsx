@@ -14,6 +14,12 @@ export default function AboutComponent({ about, lang }) {
     const actuHeight = useStore(heightActu);
     const [isMobile, setIsMobile] = useState(false);
     //const [show, setShow] = useState(false);
+    const bioText = typeof about.bio === 'string' ? about.bio : '';
+    const firstSentenceMatch = bioText.match(/^.*?[.!?](?:\s|$)/);
+    const firstSentence = firstSentenceMatch?.[0].trim() ?? '';
+    const remainingBio = firstSentence
+        ? bioText.slice(firstSentenceMatch[0].length).trimStart()
+        : bioText;
 
     /* ----- FadeIn animation onEnter AboutPage ---- */
    /*  useEffect(() => {
@@ -86,7 +92,17 @@ export default function AboutComponent({ about, lang }) {
             </button>
             <div className='wrapper--bio flex md:order-2'>
                 <div className='fake-nav hidden w-[170px] flex-none md:block'></div>
-                <p className='bio'>{about.bio}</p>
+                <p className='bio'>
+                    <span className='md:hidden'>
+                        {lang === 'fr' ? 'malou raulin est une artiste textile basée à Bruxelles. ' : 'malou raulin is a textile artist based in Brussels. '}
+                    </span>
+                    {firstSentence && (
+                        <span className='max-md:hidden'>
+                            {firstSentence}{' '}
+                        </span>
+                    )}
+                    {remainingBio}
+                </p>
             </div>
             <div className='wrapper--email flex md:order-1'>
                 <div className='fake-nav hidden h-[131px] w-[270px] flex-none md:block'></div>
