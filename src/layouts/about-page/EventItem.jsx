@@ -1,5 +1,5 @@
 const EventItem = ({ actu, lang, formatEventDate }) => (
-    <li>
+    <li className='mix-blend-target'>
         {/*  {actu.image?.url && <img src={actu.image.url} alt={actu.title} />} */}
         <p>
             {formatEventDate(
