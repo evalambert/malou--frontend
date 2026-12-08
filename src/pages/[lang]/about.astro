@@ -3,6 +3,7 @@
 
 import fetchApi from '../../assets/scripts/lib/strapi.js';
 import Layout from '../../layouts/Layout.astro';
+import { getPageSeo, cleanText, truncate } from '../../config/seo.js';
 import AboutComponent from '../../layouts/about-page/AboutComponent.jsx';
 import ActuComponent from '../../layouts/about-page/ActuComponent.jsx';
 import MobileButtons from '../../layouts/about-page/MobileButtons.jsx';
@@ -27,11 +28,19 @@ const actus = await fetchApi({
     locale: lang,
 });
 
+const baseSeo = getPageSeo(lang, 'about');
+const seo = {
+    ...baseSeo,
+    description:
+        truncate(cleanText(about?.bio), 160) || baseSeo.description,
+};
+
 export const prerender = true;
 ---
 
 <Layout
-    title='malou raulin'
+    title={seo.title}
+    description={seo.description}
     showReturn
     returnTo='/'
     returnClass='hidden md:block md:top-[55vh] md:right-[-15px] md:rotate-[-51.35deg]'

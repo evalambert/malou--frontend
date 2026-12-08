@@ -4,9 +4,20 @@ import '../assets/styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ButtonReturn from '../components/common/ButtonReturn.astro';
 import LanguageSwitch from '../components/common/LanguageSwitch.jsx';
+import {
+    DEFAULT_LOCALE,
+    DEFAULT_OG_IMAGE,
+    SITE_NAME,
+    formatPageTitle,
+    getAlternatePaths,
+    toAbsoluteUrl,
+} from '../config/seo.js';
 
 const {
     title,
+    description,
+    ogImage = DEFAULT_OG_IMAGE,
+    noindex = false,
     showReturn = false,
     returnTo = '',
     returnClass = '',
@@ -15,6 +26,28 @@ const {
 const currentLocale = Astro.currentLocale || 'fr';
 const currentPath = Astro.url.pathname || '';
 const isAboutPage = currentPath.includes('/about');
+
+// ----- SEO -----
+const site = Astro.site ?? Astro.url;
+const pageTitle = formatPageTitle(title);
+const metaDescription = description ?? '';
+const canonicalUrl = toAbsoluteUrl(site, currentPath);
+const ogImageUrl = ogImage ? toAbsoluteUrl(site, ogImage) : null;
+const ogLocale = currentLocale === 'en' ? 'en_GB' : 'fr_FR';
+const ogLocaleAlternate = currentLocale === 'en' ? 'fr_FR' : 'en_GB';
+const alternatePaths = getAlternatePaths(currentPath);
+const xDefaultPath =
+    alternatePaths.find((a) => a.lang === DEFAULT_LOCALE)?.path ??
+    `/${DEFAULT_LOCALE}/`;
+
+const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: SITE_NAME,
+    jobTitle: currentLocale === 'en' ? 'Artist' : 'Artiste',
+    url: toAbsoluteUrl(site, `/${DEFAULT_LOCALE}/`),
+};
+
 const isIndexPage = currentPath == '/fr/' || currentPath == '/en/';
 
 // Find the category of the current page and add it to the body tag
@@ -32,7 +65,59 @@ const categoryClass =
         <meta name='viewport' content='width=device-width' />
         <link rel='icon' type='image/x-icon' href='/favicon.ico' />
         <meta name='generator' content={Astro.generator} />
-        <title>{title}</title>
+        <title>{pageTitle}</title>
+        {
+            metaDescription ? (
+                <meta name='description' content={metaDescription} />
+            ) : null
+        }
+        <link rel='canonical' href={canonicalUrl} />
+        {noindex ? <meta name='robots' content='noindex, nofollow' /> : null}
+
+        {
+            alternatePaths.map(({ lang: alternateLang, path }) => (
+                <link
+                    rel='alternate'
+                    hreflang={alternateLang}
+                    href={toAbsoluteUrl(site, path)}
+                />
+            ))
+        }
+        <link
+            rel='alternate'
+            hreflang='x-default'
+            href={toAbsoluteUrl(site, xDefaultPath)}
+        />
+
+        <meta property='og:type' content='website' />
+        <meta property='og:site_name' content={SITE_NAME} />
+        <meta property='og:title' content={pageTitle} />
+        {
+            metaDescription ? (
+                <meta property='og:description' content={metaDescription} />
+            ) : null
+        }
+        <meta property='og:url' content={canonicalUrl} />
+        {ogImageUrl ? <meta property='og:image' content={ogImageUrl} /> : null}
+        <meta property='og:locale' content={ogLocale} />
+        <meta property='og:locale:alternate' content={ogLocaleAlternate} />
+
+        <meta
+            name='twitter:card'
+            content={ogImageUrl ? 'summary_large_image' : 'summary'}
+        />
+        <meta name='twitter:title' content={pageTitle} />
+        {
+            metaDescription ? (
+                <meta name='twitter:description' content={metaDescription} />
+            ) : null
+        }
+        {ogImageUrl ? <meta name='twitter:image' content={ogImageUrl} /> : null}
+
+        <script
+            type='application/ld+json'
+            set:html={JSON.stringify(personJsonLd)}
+        />
         <ClientRouter />
     </head>
 

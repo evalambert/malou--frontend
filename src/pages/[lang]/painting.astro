@@ -2,6 +2,7 @@
 //pages/[lang]/painting.astro
 
 import Layout from '../../layouts/Layout.astro';
+import { getPageSeo } from '../../config/seo.js';
 import AllProjectsLists from '../../layouts/AllProjectsLists.astro';
 import PreviewImg from '../../components/features/preview-image/PreviewImg.jsx';
 
@@ -9,12 +10,14 @@ export async function getStaticPaths() {
     return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }];
 }
 const { lang } = Astro.params;
+const seo = getPageSeo(lang, 'painting');
 
 export const prerender = true;
 ---
 
 <Layout
-    title={lang === 'fr' ? 'malou raulin peint,' : 'malou raulin paints,'}
+    title={seo.title}
+    description={seo.description}
     showReturn
     returnTo='/'
     returnClass='top-[45vh] right-[-15px] rotate-[-62deg]  md:top-[55vh] md:right-[-15px] md:rotate-[-51.35deg]'
