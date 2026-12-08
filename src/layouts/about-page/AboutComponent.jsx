@@ -90,7 +90,7 @@ export default function AboutComponent({ about, lang }) {
             </button>
             <div className='wrapper--bio flex md:order-2'>
                 <div className='fake-nav hidden w-[170px] flex-none md:block'></div>
-                <p className='bio mix-blend-target'>
+                <p style={{ color: 'black' }} className='bio'>
                     <span className='md:hidden'>
                         {lang === 'fr' ? 'malou raulin est une artiste textile basée à Bruxelles. ' : 'malou raulin is a textile artist based in Brussels. '}
                     </span>
@@ -106,20 +106,20 @@ export default function AboutComponent({ about, lang }) {
                 <div className='fake-nav hidden h-[131px] w-[270px] flex-none md:block'></div>
                 <div className='email mix-blend-target flex flex-1 items-center justify-center'>
                     <p className='rotate-[-16deg] px-4 py-9 md:rotate-[10.87deg] md:px-0 md:py-0'>
-                        <a href={`mailto:${about.email}`}>{about.email}</a>
+                        <a style={{ color: 'black' }} href={`mailto:${about.email}`}>{about.email}</a>
                     </p>
                 </div>
             </div>
             <div className='wrappper--phone flex justify-end md:order-3 md:justify-start'>
                 {/*  <p>{about.studio}, {about.city}</p> */}
-                <p className='mix-blend-target rotate-[15.72deg] pt-[8px] pb-[24px] md:rotate-45 md:ps-[47px] md:pt-[31px]'>
-                    {about.phone}
+                <p style={{ color: 'black' }} className='border-amber-600 rotate-[15.72deg] pt-[8px] pb-[24px] md:rotate-45 md:ps-[47px] md:pt-[31px]'>
+                   {about.phone}
                 </p>
             </div>
             <div className='wrapper--credits flex flex-1 flex-col items-center justify-end text-center md:order-4 md:items-end md:pe-20'>
-                <div className='mix-blend-target flex h-fit rotate-[-16deg] flex-col items-center justify-center pt-[5px] pb-[30px] md:px-4 md:py-12'>
-                    <p>©{about.update}</p>
-                    <p>
+                <div style={{ color: 'black' }} className='flex h-fit rotate-[-16deg] flex-col items-center justify-center pt-[5px] pb-[30px] md:px-4 md:py-12'>
+                    <p style={{ color: 'black' }} >©{about.update}</p>
+                    <p style={{ color: 'black' }} >
                         {lang === 'fr' ? (
                             <>
                                 conception et <br />
@@ -139,3 +139,5 @@ export default function AboutComponent({ about, lang }) {
         </section>
     );
 }
+
+
