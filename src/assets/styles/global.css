@@ -240,6 +240,12 @@ li {
     transform: translateY(-3px);
 }
 
+body.mix-blend-actif .swiper-pagination,
+body.mix-blend-actif .swiper-pagination span {
+    color : black;
+    
+}
+
 .swiper-pagination.pagination-hidden {
     @apply pointer-events-none opacity-0;
 }
