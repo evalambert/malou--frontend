@@ -134,34 +134,71 @@ export default function PoetryPreview({ poems = {} }) {
             });
         }
 
-        setTimeout(() => {
+        const useClick = () =>
+            window.matchMedia('(max-width: 767px)').matches ||
+            window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+        let activeType = null;
+        const cleanups = [];
+
+        const hidePreview = () => {
+            activeType = null;
+            clearPreview();
+        };
+
+        const showPoem = (type) => {
+            const collection = poems[type];
+            if (!collection || collection.length === 0) return;
+            activeType = type;
+            renderPoem(getRandom(collection));
+        };
+
+        const timer = window.setTimeout(() => {
             const projectTriggers = document.querySelectorAll('.project');
             projectTriggers.forEach((project) => {
                 const type = project.dataset.type;
-                project.addEventListener('mouseenter', () => {
-                    const collection = poems[type];
-                    if (!collection) return;
-                    const poem = getRandom(collection);
-                    renderPoem(poem);
-                });
 
-                project.addEventListener('mouseleave', clearPreview);
+                const onEnter = () => {
+                    if (useClick()) return;
+                    showPoem(type);
+                };
+                const onLeave = () => {
+                    if (useClick()) return;
+                    hidePreview();
+                };
+                const onClick = (event) => {
+                    if (!useClick() || type !== 'des-coquilles-et-des-pepins') {
+                        return;
+                    }
+                    event.preventDefault();
+                    event.stopPropagation();
+                    if (activeType === type && preview.childElementCount > 0) {
+                        hidePreview();
+                        return;
+                    }
+                    showPoem(type);
+                };
+
+                project.addEventListener('mouseenter', onEnter);
+                project.addEventListener('mouseleave', onLeave);
+                project.addEventListener('click', onClick);
+                cleanups.push(() => {
+                    project.removeEventListener('mouseenter', onEnter);
+                    project.removeEventListener('mouseleave', onLeave);
+                    project.removeEventListener('click', onClick);
+                });
             });
-
-
-            // Nettoyage des events au démontage
-            return () => {
-                projectTriggers.forEach((project) => {
-                    project.removeEventListener('mouseenter', clearPreview);
-                    project.removeEventListener('mouseleave', clearPreview);
-                });
-            };
         }, 1000);
+
+        return () => {
+            window.clearTimeout(timer);
+            cleanups.forEach((cleanup) => cleanup());
+        };
     }, [poems]);
 
     return (
         <div
-            className='preview mix-blend-target pointer-events-none max-md:hidden fixed inset-0 top-[unset] right-0 bottom-0 left-[unset] z-5 h-[calc(100vh-31px)] flex-1 overflow-hidden'
+            className='preview mix-blend-target pointer-events-none fixed inset-0 top-[unset] right-0 bottom-0 left-[unset] z-5 h-[calc(100vh-31px)] flex-1 overflow-hidden'
             style={{ width: previewWidth || 'calc(100vw - 180px)' }}
         />
     );

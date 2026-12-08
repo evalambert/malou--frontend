@@ -53,7 +53,7 @@ const ZoomModale = ({ zoomImg = [], hidden, insideSlider }) => {
                 }
                 .zoom-modale-slide{
                     width: 100%;
-                    background-color: #fcfcfc;
+                    background-color: white;
                     overflow: hidden;
                     display: flex;
                     justify-content: center;
