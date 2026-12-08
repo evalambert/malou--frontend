@@ -64,7 +64,7 @@ export default function ActuComponent({ actus, lang }) {
     return (
         <section
             ref={actuRef}
-            className={`section--actu mix-blend-target absolute right-0 flex w-full flex-col gap-10 text-center ${
+            className={`section--actu absolute right-0 flex w-full flex-col gap-10 text-center ${
                 active === 'actu'
                     ? 'max-md:overflow-y-auto md:top-[30vh] md:h-full'
                     : 'overflow-hidden md:top-[calc(100vh-70px)] md:h-[70px]'
@@ -76,7 +76,7 @@ export default function ActuComponent({ actus, lang }) {
             }
         >
             <button
-                className='button-actu--desktop hidden md:block md:rotate-[-25deg] md:p-4'
+                className='button-actu--desktop mix-blend-target hidden md:block md:rotate-[-25deg] md:p-4'
                 onClick={toggleComponent}
             >
                 {lang === 'fr' ? 'actualités' : 'news'}
@@ -98,7 +98,7 @@ export default function ActuComponent({ actus, lang }) {
 
                 <div className='past-events flex flex-col gap-10'>
                     {pastEvents.length > 0 && (
-                        <h2 className='inline-block rotate-25 self-center'>
+                        <h2 className='mix-blend-target inline-block rotate-25 self-center'>
                             {lang === 'fr' ? 'passées' : 'past'}
                         </h2>
                     )}
@@ -114,7 +114,7 @@ export default function ActuComponent({ actus, lang }) {
                             ))}
                         </ul>
                     ) : (
-                        <p>
+                        <p className='mix-blend-target'>
                             {lang === 'fr'
                                 ? 'aucune actualité passée'
                                 : 'no past events'}

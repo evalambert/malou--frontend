@@ -74,6 +74,13 @@ body.on-slug-page.mix-blend-actif .mix-blend-target {
         isolation: isolate;
     }
 
+    body[data-page='about'] .section--about .bio,
+    body[data-page='about'] .section--actu li,
+    body[data-page='about'] .past-events > h2 {
+        mix-blend-mode: normal;
+        color: #000;
+    }
+
     /* Sur la page /poetry (liste, pas les slugs), désactiver le mix-blend
        et repasser le texte en noir pour éviter les bugs de rendu mobile. */
     body.category-poetry:not(.on-slug-page) .mix-blend-target {
