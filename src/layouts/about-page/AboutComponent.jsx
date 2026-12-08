@@ -16,7 +16,7 @@ export default function AboutComponent({ about, lang }) {
     //const [show, setShow] = useState(false);
 
     /* ----- FadeIn animation onEnter AboutPage ---- */
-   /*  useEffect(() => {
+    /*  useEffect(() => {
         const timer = setTimeout(() => {
             setShow(true);
         }, 1000);
@@ -24,12 +24,10 @@ export default function AboutComponent({ about, lang }) {
         return () => clearTimeout(timer);
     }, []); */
 
-
     useEffect(() => {
         console.log('[about] AboutComponent mounted (entrée page)');
     }, []);
 
-    
     /* ------ Close ActuComponent onEnter AboutPage ------ */
     useEffect(() => {
         // On force la réinitialisation de activeComponent à 'about' à chaque fois que AboutPage est montée
@@ -92,7 +90,7 @@ export default function AboutComponent({ about, lang }) {
                 <div className='fake-nav hidden h-[131px] w-[270px] flex-none md:block'></div>
                 <div className='email flex flex-1 items-center justify-center'>
                     <p className='rotate-[-16deg] px-4 py-9 md:rotate-[10.87deg] md:px-0 md:py-0'>
-                        {about.email}
+                        <a href={`mailto:${about.email}`}>{about.email}</a>
                     </p>
                 </div>
             </div>
