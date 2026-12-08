@@ -205,6 +205,7 @@ const VolumesList = ({
                 }, 400);
             }
         } else if (state == 'home') {
+            setIsOnIndexPage(true);
             if (window.innerWidth < 768) {
                 // MOBILE
                 settranslateYValue('0px');
@@ -380,7 +381,7 @@ const VolumesList = ({
                         className={`pt-body-p-y max-md:w-[calc(100dvw-30px)] ${isSlugPage ? 'pointer-events-none' : ''}`}
                     >
                         <div
-                            className={`hidden-list-volume transition-all delay-[0.2s] duration-500 ease-in-out ${isOnIndexPage ? 'max-md:!opacity-0' : 'max-md:!opacity-100'}`}
+                            className={`hidden-list-volume transition-all delay-[0.2s] duration-500 ease-in-out ${isOnIndexPage ? ' opacity-0' : ' opacity-100'}`}
                         >
                             {/* Liste Hidden */}
                             <ul
